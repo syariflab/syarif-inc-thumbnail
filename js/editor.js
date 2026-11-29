@@ -6,19 +6,50 @@ export function initializeEditor() {
   let photoUrl = null;
 
   const fields = [
+    ["categoryInput", "categoryPreview"],
     ["kickerInput", "kickerPreview"],
     ["blueInput", "bluePreview"],
     ["subtitleInput", "subtitlePreview"],
-    ["footerInput", "footerPreview"],
-    ["categoryInput", "categoryPreview"]
+    ["footerInput", "footerPreview"]
   ];
+
+  const normalizeText = value => value.replace(/\r/g, "").trim();
+
   fields.forEach(([inputId, previewId]) => {
     const input = $(inputId);
-    if (input) input.addEventListener("input", () => $(previewId).textContent = input.value);
+    const preview = $(previewId);
+    input.addEventListener("input", () => {
+      preview.textContent = input.value;
+    });
+    preview.addEventListener("input", () => {
+      input.value = preview.textContent;
+    });
+    preview.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        input.value = preview.textContent.trim();
+        preview.blur();
+      }
+    });
+    preview.addEventListener("blur", () => {
+      const value = normalizeText(preview.textContent);
+      preview.textContent = value;
+      input.value = value;
+    });
   });
 
-  $("titleInput").addEventListener("input", event => {
-    $("titlePreview").textContent = event.target.value.toUpperCase();
+  const titleInput = $("titleInput");
+  const titlePreview = $("titlePreview");
+  titleInput.addEventListener("input", () => {
+    titlePreview.innerText = titleInput.value.toUpperCase();
+  });
+  titlePreview.addEventListener("input", () => {
+    titleInput.value = titlePreview.innerText.toUpperCase();
+  });
+  titlePreview.addEventListener("blur", () => {
+    const value = titlePreview.innerText.replace(/\r/g, "").trim().toUpperCase();
+    titlePreview.innerText = value;
+    titleInput.value = value;
   });
 
   $("templateGrid").addEventListener("click", event => {
@@ -33,14 +64,12 @@ export function initializeEditor() {
 
   $("photoInput").addEventListener("change", event => {
     const file = event.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) return;
+    if (!file || !file.type.startsWith("image/")) return;
     if (photoUrl) URL.revokeObjectURL(photoUrl);
     photoUrl = URL.createObjectURL(file);
     photoLayer.style.backgroundImage = `url("${photoUrl}")`;
     photoLayer.style.backgroundPosition = "center";
     $("photoZoom").value = 100;
-    photoLayer.style.setProperty("--photo-zoom", "1");
     photoLayer.style.transform = "scale(1)";
   });
 
