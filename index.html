@@ -30,7 +30,7 @@
           <div class="safe-guide"></div>
           <div class="template-content" id="templateContent">
             <div class="top-meta"><span class="meta-pill direct-edit" id="categoryPreview" data-input="categoryInput" contenteditable="true" spellcheck="false">PERSONAL NOTES</span><span class="meta-account">@syarif.inc_</span></div>
-            <div class="headline-block">
+            <div class="headline-block" id="headlineBlock"><button class="move-handle" id="moveHandle" type="button" aria-label="Geser seluruh teks utama" title="Tarik untuk menggeser semua teks utama"><span class="material-symbols-rounded">open_with</span><span>GESER TEKS</span></button>
               <div class="headline-kicker direct-edit" id="kickerPreview" data-input="kickerInput" contenteditable="true" spellcheck="false">BELAJAR HAL BARU</div>
               <h2 class="direct-edit" id="titlePreview" data-input="titleInput" contenteditable="true" spellcheck="false">TERNYATA<br>NGGAK SEMUDAH ITU</h2>
               <div class="blue-label direct-edit" id="bluePreview" data-input="blueInput" contenteditable="true" spellcheck="false">COBA DARI NOL</div>
@@ -64,8 +64,8 @@
       </section>
 
       <section class="panel">
-        <div class="panel-title"><span class="material-symbols-rounded">title</span><div><strong>Teks thumbnail</strong><small>Bisa diedit dari sini atau langsung pada preview</small></div></div>
-        <label class="field-label" for="categoryInput">Kategori / label atas</label><input class="text-input" id="categoryInput" maxlength="42" value="PERSONAL NOTES">
+        <div class="panel-title"><span class="material-symbols-rounded">title</span><div><strong>Teks thumbnail</strong><small>Edit tulisan di preview, atau geser seluruh kelompok teks</small></div></div>
+        <button class="reset-position" id="resetTextPosition" type="button"><span class="material-symbols-rounded">center_focus_strong</span> Kembalikan posisi teks utama</button><label class="field-label" for="categoryInput">Kategori / label atas</label><input class="text-input" id="categoryInput" maxlength="42" value="PERSONAL NOTES">
         <label class="field-label" for="kickerInput">Label kecil</label><input class="text-input" id="kickerInput" maxlength="42" value="BELAJAR HAL BARU">
         <label class="field-label" for="titleInput">Headline utama</label><textarea class="text-input title-input" id="titleInput" maxlength="90" rows="3">TERNYATA
 NGGAK SEMUDAH ITU</textarea>
