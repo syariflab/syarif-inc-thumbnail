@@ -4,3 +4,11 @@
 .artboard.no-shadow .template-content{text-shadow:none}.artboard.no-shade .photo-shade{background:transparent}
 @media(max-width:760px){.topbar{height:60px}.top-note{font-size:0}.top-note .status-dot{width:8px;height:8px}.workspace{display:flex;flex-direction:column;gap:18px;margin:18px auto;padding:0 13px}.preview-column{position:static;width:100%}.preview-wrap{padding:13px}.artboard{width:min(72vw,310px)}.editor-column{width:100%}.section-heading h1,.section-heading h2{font-size:18px}.size-chip{font-size:9px}.panel{padding:14px}.template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{padding-bottom:18px}}
 @media(min-width:761px){.preview-column{max-width:560px}.artboard{width:min(100%,390px)}}
+
+
+/* Direct editing on the artwork */
+.direct-edit{cursor:text;outline:1px dashed transparent;outline-offset:3px;border-radius:2px;transition:outline-color .15s,background-color .15s}
+.direct-edit:hover,.direct-edit:focus{outline-color:#ffffffb8;background-color:#ffffff12}
+.direct-edit:focus{caret-color:#fff}
+.direct-edit:empty:before{content:"Tulis di sini";opacity:.65}
+@media(hover:none){.direct-edit:focus{outline-color:#ffffffb8;background-color:#ffffff12}}
