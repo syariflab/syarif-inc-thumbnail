@@ -10,7 +10,6 @@ export async function exportArtwork(artboard, button, status) {
   status.textContent = "Memastikan foto dan font siap...";
 
   try {
-    // Tunggu font yang dipakai headline dan teks pendukung.
     if (document.fonts?.load) {
       await Promise.all([
         document.fonts.load('900 100px "Roboto Condensed"'),
@@ -19,8 +18,6 @@ export async function exportArtwork(artboard, button, status) {
       ]);
     }
 
-    // Background foto menggunakan object URL. Tunggu file sumber selesai
-    // didekode agar html2canvas tidak menangkap layer foto yang belum siap.
     const photoLayer = document.getElementById("photoLayer");
     if (photoLayer) {
       const background = getComputedStyle(photoLayer).backgroundImage;
@@ -41,8 +38,6 @@ export async function exportArtwork(artboard, button, status) {
 
     status.textContent = "Merender langsung pada resolusi 1080 × 1920...";
 
-    // Render artboard langsung pada ukuran akhir. Jangan mengambil screenshot
-    // preview kecil lalu memperbesarnya karena itu dapat mengurangi detail.
     const canvas = await window.html2canvas(artboard, {
       backgroundColor: "#172b3a",
       scale: 1,
@@ -66,13 +61,29 @@ export async function exportArtwork(artboard, button, status) {
         clonedArtboard.style.setProperty("border-radius", "0", "important");
         clonedArtboard.style.setProperty("box-shadow", "none", "important");
 
-        // Sembunyikan kontrol editor; hanya desain akhir yang diekspor.
         const moveHandle = clonedDocument.getElementById("moveHandle");
         if (moveHandle) moveHandle.style.display = "none";
 
         clonedArtboard.querySelectorAll(".direct-edit").forEach(element => {
           element.style.outline = "none";
         });
+
+        // Salin nilai text-shadow hasil kalkulasi browser ke inline style.
+        // Ini mencegah html2canvas kehilangan shadow karena pewarisan CSS.
+        const originalContent = artboard.querySelector(".template-content");
+        const clonedContent = clonedArtboard.querySelector(".template-content");
+
+        if (originalContent && clonedContent) {
+          const originalNodes = [originalContent, ...originalContent.querySelectorAll("*")];
+          const clonedNodes = [clonedContent, ...clonedContent.querySelectorAll("*")];
+
+          originalNodes.forEach((element, index) => {
+            const clonedElement = clonedNodes[index];
+            if (!clonedElement) return;
+            const shadow = getComputedStyle(element).textShadow;
+            clonedElement.style.setProperty("text-shadow", shadow, "important");
+          });
+        }
       }
     });
 
@@ -80,7 +91,6 @@ export async function exportArtwork(artboard, button, status) {
       throw new Error(`Ukuran hasil tidak sesuai: ${canvas.width} × ${canvas.height}`);
     }
 
-    // PNG melalui Blob lebih aman untuk gambar besar dibanding toDataURL.
     const blob = await new Promise((resolve, reject) => {
       canvas.toBlob(result => {
         if (result) resolve(result);
