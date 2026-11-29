@@ -52,6 +52,55 @@ export function initializeEditor() {
     titleInput.value = value;
   });
 
+  // Drag seluruh grup headline melalui pegangan khusus agar teks tetap bisa diedit.
+  const headlineBlock = $("headlineBlock");
+  const moveHandle = $("moveHandle");
+  let dragState = null;
+  let textOffset = { x: 0, y: 0 };
+
+  const applyTextOffset = () => {
+    headlineBlock.style.transform = `translate(${textOffset.x}px, ${textOffset.y}px)`;
+  };
+
+  moveHandle.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    moveHandle.setPointerCapture(event.pointerId);
+    dragState = {
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: textOffset.x,
+      originY: textOffset.y
+    };
+    artboard.classList.add("moving-text");
+  });
+
+  moveHandle.addEventListener("pointermove", event => {
+    if (!dragState) return;
+    const bounds = artboard.getBoundingClientRect();
+    const block = headlineBlock.getBoundingClientRect();
+    const dx = event.clientX - dragState.startX;
+    const dy = event.clientY - dragState.startY;
+    const minX = -block.left + bounds.left;
+    const maxX = bounds.right - block.right;
+    const minY = -block.top + bounds.top;
+    const maxY = bounds.bottom - block.bottom;
+    textOffset.x = Math.max(dragState.originX + minX, Math.min(dragState.originX + maxX, dragState.originX + dx));
+    textOffset.y = Math.max(dragState.originY + minY, Math.min(dragState.originY + maxY, dragState.originY + dy));
+    applyTextOffset();
+  });
+
+  const finishDrag = () => {
+    if (!dragState) return;
+    dragState = null;
+    artboard.classList.remove("moving-text");
+  };
+  moveHandle.addEventListener("pointerup", finishDrag);
+  moveHandle.addEventListener("pointercancel", finishDrag);
+  $("resetTextPosition").addEventListener("click", () => {
+    textOffset = { x: 0, y: 0 };
+    applyTextOffset();
+  });
+
   $("templateGrid").addEventListener("click", event => {
     const button = event.target.closest("[data-template]");
     if (!button) return;
