@@ -12,3 +12,13 @@
 .direct-edit:focus{caret-color:#fff}
 .direct-edit:empty:before{content:"Tulis di sini";opacity:.65}
 @media(hover:none){.direct-edit:focus{outline-color:#ffffffb8;background-color:#ffffff12}}
+
+
+/* Drag handle for moving the complete main text group */
+.headline-block{position:relative;touch-action:pan-y}
+.move-handle{position:absolute;top:-31px;left:0;z-index:5;display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #ffffff9c;border-radius:5px;background:#10243ad9;color:#fff;font:800 8px Inter,sans-serif;letter-spacing:.5px;text-shadow:none;cursor:grab;touch-action:none;box-shadow:0 2px 7px #0004}
+.move-handle .material-symbols-rounded{font-size:14px}
+.move-handle:active{cursor:grabbing;background:var(--blue)}
+.artboard.moving-text .headline-block{transition:none;will-change:transform}
+.reset-position{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px;border:1px solid #dce5f2;border-radius:8px;background:#f5f8fd;color:#31547e;font:700 10px Inter,sans-serif;cursor:pointer;margin:0 0 8px}
+.reset-position .material-symbols-rounded{font-size:16px}
