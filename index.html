@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="description" content="Editor thumbnail Instagram untuk syarif.inc_">
+  <title>Syarif Thumbnail Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S.</span><span><strong>Thumbnail Studio</strong><small>syarif.inc_</small></span></a>
+    <span class="top-note"><span class="status-dot"></span> Editor siap digunakan</span>
+  </header>
+
+  <main class="workspace">
+    <section class="preview-column">
+      <div class="section-heading"><div><p class="eyebrow">LIVE CANVAS</p><h1>Preview thumbnail</h1></div><span class="size-chip">9:16 · 1080 × 1920</span></div>
+      <div class="preview-wrap">
+        <div id="artboard" class="artboard template-1">
+          <div class="photo-layer" id="photoLayer"></div>
+          <div class="photo-shade"></div>
+          <div class="safe-guide"></div>
+          <div class="template-content" id="templateContent">
+            <div class="top-meta"><span class="meta-pill" id="categoryPreview">PERSONAL NOTES</span><span class="meta-account">@syarif.inc_</span></div>
+            <div class="headline-block">
+              <div class="headline-kicker" id="kickerPreview">BELAJAR HAL BARU</div>
+              <h2 id="titlePreview">TERNYATA<br>NGGAK SEMUDAH ITU</h2>
+              <div class="blue-label" id="bluePreview">COBA DARI NOL</div>
+              <p class="subtitle" id="subtitlePreview">Belajar dan bereksperimen lewat HP</p>
+            </div>
+            <div class="bottom-meta"><span class="bottom-line"></span><span id="footerPreview">CATATAN PERJALANAN</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="preview-hint"><span class="material-symbols-rounded">info</span> Pratinjau mengikuti rasio cover Reels 9:16.</p>
+    </section>
+
+    <section class="editor-column">
+      <div class="section-heading editor-heading"><div><p class="eyebrow">CUSTOMIZE</p><h2>Atur desain</h2></div></div>
+      <section class="panel">
+        <div class="panel-title"><span class="material-symbols-rounded">dashboard_customize</span><div><strong>Pilih layout</strong><small>5 variasi, satu identitas visual</small></div></div>
+        <div class="template-grid" id="templateGrid">
+          <button class="template-option active" data-template="1"><span class="mini-layout layout-one"><i></i><b></b></span><strong>01 · Blue Headline</strong></button>
+          <button class="template-option" data-template="2"><span class="mini-layout layout-two"><i></i><b></b></span><strong>02 · Stacked Label</strong></button>
+          <button class="template-option" data-template="3"><span class="mini-layout layout-three"><i></i><b></b></span><strong>03 · Split Highlight</strong></button>
+          <button class="template-option" data-template="4"><span class="mini-layout layout-four"><i></i><b></b></span><strong>04 · Banner Focus</strong></button>
+          <button class="template-option" data-template="5"><span class="mini-layout layout-five"><i></i><b></b></span><strong>05 · Clean Overlay</strong></button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><span class="material-symbols-rounded">image</span><div><strong>Foto background</strong><small>Gunakan foto atau frame video sendiri</small></div></div>
+        <label class="upload-box" for="photoInput"><span class="material-symbols-rounded">add_photo_alternate</span><span><b>Pilih foto dari galeri</b><small>JPG, PNG, atau WEBP</small></span><span class="material-symbols-rounded upload-arrow">chevron_right</span></label>
+        <input id="photoInput" type="file" accept="image/*" hidden>
+        <div class="photo-actions"><button class="text-button" id="removePhoto"><span class="material-symbols-rounded">image_not_supported</span> Hapus foto</button><label class="zoom-control">Zoom foto <input id="photoZoom" type="range" min="100" max="180" value="100"></label></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><span class="material-symbols-rounded">title</span><div><strong>Teks thumbnail</strong><small>Isi teks sesuai konten</small></div></div>
+        <label class="field-label" for="kickerInput">Label kecil / kategori</label><input class="text-input" id="kickerInput" maxlength="42" value="BELAJAR HAL BARU">
+        <label class="field-label" for="titleInput">Headline utama</label><textarea class="text-input title-input" id="titleInput" maxlength="90" rows="3">TERNYATA
+NGGAK SEMUDAH ITU</textarea>
+        <label class="field-label" for="blueInput">Teks di kotak biru</label><input class="text-input" id="blueInput" maxlength="48" value="COBA DARI NOL">
+        <label class="field-label" for="subtitleInput">Subjudul</label><input class="text-input" id="subtitleInput" maxlength="90" value="Belajar dan bereksperimen lewat HP">
+        <label class="field-label" for="footerInput">Teks bagian bawah</label><input class="text-input" id="footerInput" maxlength="42" value="CATATAN PERJALANAN">
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><span class="material-symbols-rounded">palette</span><div><strong>Warna aksen</strong><small>Identitas biru, orange, dan putih</small></div></div>
+        <div class="color-row">
+          <button class="color-choice selected" data-blue="#1769D2" aria-label="Biru utama"><i style="background:#1769D2"></i><span>Biru</span></button>
+          <button class="color-choice" data-blue="#1557B0" aria-label="Biru gelap"><i style="background:#1557B0"></i><span>Biru gelap</span></button>
+          <button class="color-choice" data-blue="#087E9B" aria-label="Teal"><i style="background:#087E9B"></i><span>Teal</span></button>
+        </div>
+        <div class="toggle-row"><span><b>Shadow teks</b><small>Membantu teks terbaca di atas foto</small></span><label class="switch"><input id="shadowToggle" type="checkbox" checked><span></span></label></div>
+        <div class="toggle-row"><span><b>Overlay gelap</b><small>Memberi kontras pada foto</small></span><label class="switch"><input id="shadeToggle" type="checkbox" checked><span></span></label></div>
+      </section>
+
+      <div class="export-panel">
+        <div><strong>Siap digunakan?</strong><small>Hasil akhir PNG · 1080 × 1920 px</small></div>
+        <button id="exportButton" class="export-button"><span class="material-symbols-rounded">download</span> Ekspor PNG</button>
+        <p id="exportStatus" class="export-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">SYARIF.INC_ <span>·</span> PERSONAL DIGITAL JOURNAL</footer>
+</body>
+</html>
