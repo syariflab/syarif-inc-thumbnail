@@ -1,6 +1,6 @@
 # Syarif INC Thumbnail Studio
 
-Editor thumbnail Instagram 9:16 untuk **@syarif.inc_**.
+Editor thumbnail Instagram 9:16 untuk **@syarif.inc**.
 
 ## Fitur
 - Lima variasi layout thumbnail.
