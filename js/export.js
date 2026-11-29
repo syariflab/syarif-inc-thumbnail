@@ -3,28 +3,61 @@ export async function exportArtwork(artboard, button, status) {
     status.textContent = "Library ekspor belum termuat. Periksa koneksi internet lalu coba lagi.";
     return;
   }
+
   const oldText = button.innerHTML;
   button.disabled = true;
   button.innerHTML = '<span class="material-symbols-rounded">hourglass_top</span> Menyiapkan PNG...';
-  status.textContent = "Sedang membuat gambar 1080 × 1920...";
+  status.textContent = "Merender langsung pada resolusi 1080 × 1920...";
+
   try {
     if (document.fonts?.ready) await document.fonts.ready;
+
+    // Render pada ukuran output sebenarnya agar tidak perlu memperbesar
+    // hasil preview yang berukuran kecil.
     const canvas = await window.html2canvas(artboard, {
       backgroundColor: "#172b3a",
-      scale: 1080 / artboard.getBoundingClientRect().width,
-      width: artboard.getBoundingClientRect().width,
-      height: artboard.getBoundingClientRect().height,
+      scale: 1,
+      width: 1080,
+      height: 1920,
+      windowWidth: 1080,
+      windowHeight: 1920,
       useCORS: true,
       allowTaint: false,
-      logging: false
+      logging: false,
+      imageTimeout: 20000,
+      onclone: clonedDocument => {
+        const clonedArtboard = clonedDocument.getElementById("artboard");
+        if (!clonedArtboard) return;
+
+        clonedArtboard.style.setProperty("width", "1080px", "important");
+        clonedArtboard.style.setProperty("height", "1920px", "important");
+        clonedArtboard.style.setProperty("min-width", "1080px", "important");
+        clonedArtboard.style.setProperty("max-width", "1080px", "important");
+        clonedArtboard.style.setProperty("aspect-ratio", "auto", "important");
+        clonedArtboard.style.setProperty("border-radius", "0", "important");
+        clonedArtboard.style.setProperty("box-shadow", "none", "important");
+
+        // Kontrol editor hanya untuk preview, tidak ikut masuk ke gambar akhir.
+        const moveHandle = clonedDocument.getElementById("moveHandle");
+        if (moveHandle) moveHandle.style.display = "none";
+
+        clonedArtboard.querySelectorAll(".direct-edit").forEach(element => {
+          element.style.outline = "none";
+        });
+      }
     });
-    const output = document.createElement("canvas");
-    output.width = 1080;
-    output.height = 1920;
-    const ctx = output.getContext("2d");
-    ctx.drawImage(canvas, 0, 0, 1080, 1920);
-    const blob = await new Promise(resolve => output.toBlob(resolve, "image/png"));
-    if (!blob) throw new Error("Gambar gagal dibuat.");
+
+    if (canvas.width !== 1080 || canvas.height !== 1920) {
+      throw new Error(`Ukuran hasil tidak sesuai: ${canvas.width} × ${canvas.height}`);
+    }
+
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob(result => {
+        if (result) resolve(result);
+        else reject(new Error("PNG gagal dibuat."));
+      }, "image/png");
+    });
+
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -32,11 +65,12 @@ export async function exportArtwork(artboard, button, status) {
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
-    status.textContent = "PNG berhasil disiapkan. Periksa folder Download.";
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    status.textContent = "PNG 1080 × 1920 berhasil diekspor pada resolusi penuh.";
   } catch (error) {
     console.error(error);
-    status.textContent = "Ekspor gagal. Coba gunakan foto yang lebih kecil atau muat ulang halaman.";
+    status.textContent = "Ekspor gagal. Coba muat ulang halaman atau gunakan foto sumber beresolusi lebih tinggi.";
   } finally {
     button.disabled = false;
     button.innerHTML = oldText;
